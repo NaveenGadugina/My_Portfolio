@@ -1,0 +1,116 @@
+﻿[data-theme=light]{color-scheme:light;--control:#fff;--edge:#ccd7e8;--icon:#273a64}
+[data-theme=dark]{color-scheme:dark;--control:#19263c;--edge:#384961;--icon:#ffda83}
+.theme-toggle{
+  display:grid;place-items:center;flex:0 0 42px;height:42px;padding:0;
+  border-radius:50%;border:1px solid var(--edge);background:var(--control);
+  color:var(--icon);cursor:pointer;
+}
+.theme-toggle:hover,.theme-toggle:focus-visible{border-color:currentColor}
+.theme-toggle svg{display:block;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+:is(.campus,.fall) nav{gap:12px}
+:is(.campus,.fall) nav .back{margin:0 6px 0 0;font-size:20px}
+:is(.campus,.fall) .theme-toggle{order:2}
+:is(.campus,.fall) nav div,.arm .links{margin-left:auto}
+:is(.campus,.fall) nav strong{font-size:14px}
+.campus h1{font-size:clamp(36px,7vw,82px)}
+.portfolio header .btn{margin-right:12px}
+.portfolio header nav{margin-inline:auto}
+.portfolio #projects .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.portfolio article img{height:auto;aspect-ratio:1.45}
+.portfolio article{display:flex;flex-direction:column}
+.portfolio article div{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;padding:22px}
+.portfolio article p{width:100%}
+@media(max-width:1000px){
+  .portfolio #projects .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  :is(.campus,.fall) nav div{order:3;width:100%;gap:10px;font-size:12px}
+  :is(.campus,.fall) nav div a{margin:0;font-size:12px}
+  .fall nav div{display:flex;flex-wrap:wrap}
+  .arm .links a:not(.btn){display:none}
+  .arm .nav-inner{gap:8px}
+}
+@media(max-width:650px){
+  .portfolio #projects .grid{grid-template-columns:1fr}
+  .portfolio .menu{margin-left:3px}
+  .portfolio header .btn,.arm .links .btn{font-size:12px;padding:8px;gap:4px}
+  .arm .brand{font-size:15px}
+  .campus nav{position:static}
+}
+@media(max-width:370px){
+  .portfolio header .btn svg{display:none}
+  .portfolio header .btn{margin-right:5px}
+  .arm .links .btn{font-size:11px}
+  .campus h1{font-size:33px}
+}
+@media print{.theme-toggle{display:none}}
+@media screen{
+  :is(.fall,.campus)[data-theme=light]{
+    --bg:#f5f9fc;--panel:white;--line:#cfdee8;--ink:#14263c;
+    --muted:#465e75;--accent:#006f62;
+  }
+  .campus[data-theme=light] body{background:linear-gradient(145deg,#e5f6f5,transparent 700px),var(--bg)}
+  .campus[data-theme=light] nav{background:white;border-color:var(--line)}
+  .campus[data-theme=light] h1{background:none;color:var(--ink)}
+  .campus[data-theme=light] :is(.card,.diagram,.node){background:white;border-color:var(--line);box-shadow:0 8px 25px #14263c0b}
+  .campus[data-theme=light] :is(.mini span,.pill){color:var(--muted)}
+  .campus[data-theme=light] .demo{color:#875400}
+  .campus[data-theme=light] .button{color:white}
+  .campus .hero-art .caption{color:#c5d8ef}
+  .fall[data-theme=light] .card svg{--ink:#eaf2fa;background:#142131;border-radius:12px}
+  :is(.arm,.portfolio)[data-theme=dark]{
+    --bg:#0c1424;--ink:#edf3ff;--muted:#b5c4dc;--line:#2a3d59;
+    --pale:#15233a;--blue:#8eaaff;--deep:#acc1ff;
+  }
+  .portfolio[data-theme=dark] body{background:var(--bg);color:var(--ink)}
+  .portfolio[data-theme=dark] :is(header,article,.btn:not(.primary),nav.open),
+  .arm[data-theme=dark] :is(.nav,.floating,.stat,.card,.photo-label,.step,.node,.gallery-btn,.btn:not(.primary),.pill){
+    background:var(--control);border-color:var(--line);color:var(--ink)
+  }
+  .portfolio[data-theme=dark] #home,.arm[data-theme=dark] .hero{
+    background:radial-gradient(ellipse at 80% 32%,#17395a,transparent 48%),linear-gradient(120deg,#0c1424,#191d3e);border-color:var(--line)
+  }
+  .portfolio[data-theme=dark] :is(p,.social){color:var(--muted)}
+  .portfolio[data-theme=dark] .intro b{color:var(--ink)}
+  .portfolio[data-theme=dark] :is(.logo span,.eyebrow,dt,article div a,#contact a,nav a.active,a:hover){color:var(--blue)}
+  .portfolio[data-theme=dark] .primary:hover{color:white}
+  .portfolio[data-theme=dark] h1 span{background-image:linear-gradient(105deg,#76afff,#b693ff)}
+  .portfolio[data-theme=dark] :is(#skills,#contact){background:var(--pale)}
+  .portfolio[data-theme=dark] dd{border-color:var(--line)}
+  .portfolio[data-theme=dark] .portrait{border-color:#36496a}
+  .portfolio[data-theme=dark] :is(.orbit,.art::after){border-color:#859bff77}
+  .arm[data-theme=dark] .btn.primary{background:#345ad6;border-color:#345ad6;color:white}
+  .arm[data-theme=dark] :is(.soft,.guest,.hardware-icon,.tag,.mini-flow span,.gallery-frame img){background:var(--pale);color:var(--ink)}
+  .arm[data-theme=dark] .hero:before{opacity:.15}
+}
+
+#certifications{background:var(--pale,#f5f8ff)}
+.credentials{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.credential{
+  display:flex;flex-direction:column;padding:18px;gap:12px;
+  background:var(--control);border:1px solid var(--edge);border-radius:18px;
+}
+.credential img{width:100%;height:auto;border:1px solid #dfe5ed;border-radius:8px}
+.credential:hover,.credential:focus-visible{color:inherit;border-color:var(--blue,#315af5)}
+.credential small,.publication small{font-size:13px;font-weight:bold;color:var(--deep,#3754c7)}
+.credential h3{font-size:21px;line-height:1.25}
+.credential p{font-size:16px;line-height:1.55}
+.credential span{margin-top:auto;padding-top:8px;color:var(--blue,#264ecc);font-size:15px;font-weight:bold}
+.publication{border-left:4px solid var(--blue,#315af5);padding-left:24px;max-width:850px}
+.publication p{font-size:clamp(17px,1.6vw,21px);margin-top:8px}
+@media(max-width:1060px){
+  .portfolio header nav.open{max-height:calc(100dvh - 70px);overflow:auto;gap:4px}
+}
+@media(max-width:1200px){
+  .credentials{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .credentials{grid-template-columns:1fr;max-width:610px;margin:auto}
+}
+
+.publication-layout{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:5%}
+@media(max-width:800px){
+  .publication-layout{grid-template-columns:1fr;gap:24px}
+  .publication-layout .credential{max-width:510px}
+}

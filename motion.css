@@ -1,0 +1,50 @@
+﻿.return-top:not([hidden]){
+  position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:16px;z-index:30;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--control);color:var(--icon);border:1px solid var(--edge);
+  cursor:pointer;box-shadow:0 6px 20px #06193224;
+}
+.return-top svg{width:22px;height:22px}
+.expandable{cursor:zoom-in}
+.expandable:focus-visible,.return-top:focus-visible{outline:3px solid #5687fe;outline-offset:-3px}
+.media-viewer{padding:0;border:none;border-radius:16px;background:#142131;color:#edf4ff;overflow:hidden;cursor:zoom-out}
+.media-viewer::backdrop{background:#050e20dc}
+.media-viewer button{
+  position:absolute;top:10px;right:10px;z-index:1;background:#101c37ed;color:white;
+  width:40px;height:40px;border-radius:50%;border:1px solid #ffffff66;cursor:pointer;font:26px/1 Arial;
+}
+.media-viewer img,.media-viewer svg{display:block;max-height:85dvh;max-width:92vw;object-fit:contain}
+.media-viewer svg{width:min(92vw,1100px);height:auto;padding:48px 20px 20px;--ink:#edf4ff}
+body:has(.media-viewer[open]){overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .return-top:not([hidden]),.media-viewer[open]{animation:open-preview .24s ease-out}
+  @keyframes open-preview{from{opacity:0;transform:translateY(8px) scale(.96)}}
+  .return-top,.credential,.skills > div,.social a,.fall .card,.arm .card,.stat,.node{
+    transition:translate .23s ease,border-color .23s ease;
+  }
+  .credential img,#projects img{transition:scale .38s ease}
+  .credential{overflow:hidden}
+  @media(hover:hover){
+    :is(.return-top,.credential,.skills > div,.social a,.fall .card,.arm .card,.stat,.node):hover{translate:0 -4px}
+    .credential:hover img,#projects article:hover img{scale:1.035}
+  }
+  @supports(animation-timeline:scroll()){
+    html:not(.campus) body::after{
+      content:"";position:fixed;inset:0 0 auto;height:3px;pointer-events:none;z-index:60;
+      background:linear-gradient(90deg,#3768fc,#956afc);transform-origin:left;
+      animation:read-progress linear both;animation-timeline:scroll(root);
+    }
+    html.fall body::after{background:var(--accent)}
+    @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{.return-top,body::after,.media-viewer{display:none!important}}
+
+.motion-paused,.motion-paused *{animation-play-state:paused!important}
+@media(max-width:520px){
+  main{overflow-x:clip}
+}

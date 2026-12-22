@@ -1,0 +1,64 @@
+<!doctype html>
+<html class="fall" lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Fall Detection System | Portfolio</title>
+        <style>
+:root{--bg:#0c1420;
+        --panel:#142131;
+        --ink:#eaf2fa;
+        --muted:#a9bbcc;
+        --accent:#65e0c3;
+        --line:#304356}*{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{margin:0;background:var(--bg);
+        color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+        main,nav{max-width:1100px;margin:auto;padding:0 24px}
+        nav{display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        padding-block:22px;
+        border-bottom:1px solid var(--line)}
+        a{color:var(--accent);
+        text-decoration:none}
+        nav a{margin-left:16px;
+        font-size:13px}
+        h1{font-size:clamp(42px,7vw,80px);
+        line-height:1.05;
+        letter-spacing:-.055em;
+        margin:18px 0}
+        h2{font-size:32px;
+        letter-spacing:-.035em;
+        margin:0 0 18px}
+        h3{margin:0 0 8px;font-size:19px}p{color:var(--muted);margin:0 0 14px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;padding:75px 0}.hero p{font-size:19px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--line);border-radius:30px;padding:5px 13px;font-size:13px;color:var(--accent)}section{padding:42px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.three{grid-template-columns:repeat(3,1fr)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:23px}.num{color:var(--accent);font-size:32px;font-weight:750}.caption{font-size:12px;color:var(--muted)}svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.flow{max-width:760px;margin:auto;text-align:center}.node{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:12px}.node b{color:var(--accent)}.arrow{color:var(--accent);font-size:24px;line-height:1.4}.branch{display:grid;grid-template-columns:1fr 1fr;gap:16px}.small{font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0 45px;color:var(--muted);font-size:13px}@media(max-width:650px){.hero,.grid,.three{grid-template-columns:1fr}.hero{padding:45px 0}nav a{margin:0 12px 0 0}.card{padding:17px}}@media print{body{background:white;color:#111}p,.caption,.small,footer{color:#444}.card,.node{background:#eee}svg text{fill:#111}section{break-inside:avoid}}
+</style>
+<script src="theme.js"></script>
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <nav>
+        <strong>
+            <a class="back" href="index.html#projects" aria-label="Back to projects">&larr;</a> 
+            ENGINEERING / PROJECT
+        </strong>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme"></button>
+        <div><a href="#hardware">Hardware</a><a href="#workflow">Workflow</a>
+            <a href="#model">Model</a>
+            <a href="#results">Results</a>
+        </div>
+    </nav>
+    <main>
+        <header class="hero">
+            <div>
+                <div class="eyebrow">Wearable sensing · Edge computing</div>
+            <h1>Fall Detection<br>System</h1>
+            <p>Hybrid inertial and physiological signal classification for indoor and outdoor environments.</p>
+            <div class="tags">
+                <span>MPU6050</span>
+                <span>MAX30102</span>
+                <span>CNN + kNN</span>
+            </div></div><div class="card"><svg viewBox="0 0 360 280" role="img" aria-label="Conceptual wrist sensor with motion and pulse signals"><rect x="125" y="12" width="110" height="256" rx="38" fill="#263c4e"/><rect x="90" y="65" width="180" height="150" rx="28" fill="#0c1420" stroke="#65e0c3" stroke-width="2"/><text x="180" y="94" text-anchor="middle" font-size="12">INERTIAL + PPG</text><path d="M108 135h28l10 -12 12 27 13 -44 13 29h68" fill="none" stroke="#65e0c3" stroke-width="3"/><path d="M108 175h28l8 -8 9 8h12l8 -20 8 20h20l8 -8 8 8h35" fill="none" stroke="#8cb6ff" stroke-width="2"/><text x="180" y="200" text-anchor="middle" font-size="10">MOTION / PULSE</text></svg><div class="caption">Conceptual wearable illustration — not a photograph of the prototype.</div></div></header><section><div class="eyebrow">01 / Objective</div><h2>Distinguishing falls from everyday motion</h2><p>Rapid sitting or lying down can produce motion patterns similar to accidental falls. The reference design combines six inertial signals with a physiological signal to verify suspected events without relying solely on fixed acceleration thresholds.</p></section><section id="hardware"><div class="eyebrow">02 / Hardware</div><h2>Sensor architecture</h2><div class="grid"><article class="card"><svg viewBox="0 0 300 110" role="img" aria-label="MPU6050 conceptual sensor diagram"><rect x="15" y="12" width="125" height="86" rx="8" fill="#17665e"/><rect x="53" y="32" width="48" height="45" rx="4" fill="#0c1420"/><g stroke="#d4b56b" stroke-width="5"><path d="M25 25v60M130 25v60" stroke-dasharray="5 5"/></g><g stroke="#65e0c3" stroke-width="2"><path d="M220 75V20m0 55h60m-60 0-35 25"/></g><text x="225" y="19" font-size="12">Z</text><text x="284" y="79" font-size="12">X</text><text x="173" y="104" font-size="12">Y</text></svg><h3>MPU6050 · IMU</h3><p>Three-axis accelerometer and three-axis gyroscope capture six motion signals.</p></article><article class="card"><svg viewBox="0 0 300 110" role="img" aria-label="MAX30102 conceptual optical sensor diagram"><rect x="15" y="12" width="125" height="86" rx="8" fill="#17665e"/><rect x="48" y="29" width="60" height="52" rx="5" fill="#0c1420"/><circle cx="65" cy="55" r="8" fill="#fb7185"/><circle cx="90" cy="55" r="8" fill="#a9bbcc"/><path d="M160 65h25l8 -10 10 10 12 -40 12 40h55" fill="none" stroke="#fb7185" stroke-width="3"/></svg><h3>MAX30102 · PPG</h3><p>Optical pulse sensing supplies the blood volume pulse (BVP) signal for physiological verification.</p></article></div><p class="caption">Sensor drawings are schematic, not wiring diagrams.</p></section><section><div class="eyebrow">03 / Preprocessing</div><h2>From sensor streams to CNN inputs</h2><div class="grid three"><div class="card"><div class="num">7</div><h3>Signal inputs</h3><p>Six inertial channels and one PPG channel.</p></div><div class="card"><div class="num">5 s / 2 s</div><h3>Sliding window</h3><p>Five-second segments with a two-second shift.</p></div><div class="card"><div class="num">150 × 150</div><h3>Image representation</h3><p>Three-channel signal plot images for CNN analysis.</p></div></div><div class="card" style="margin-top:16px"><svg viewBox="0 0 600 190" role="img" aria-label="Overlapping five second windows with two second shift"><g stroke="#304356"><path d="M40 20v145h530" fill="none"/></g><path d="M40 65l35 2 25 -5 30 4 30 -3 25 6 20 -12 15 35 15 -65 15 42 25 -8 35 4 40 -3 50 3 40 -2 50 2 40 -2" fill="none" stroke="#65e0c3" stroke-width="2"/><rect x="40" y="100" width="250" height="23" rx="4" fill="#245e58"/><rect x="140" y="130" width="250" height="23" rx="4" fill="#345781"/><text x="165" y="116" font-size="12" text-anchor="middle">Window 1: 0–5 s</text><text x="265" y="146" font-size="12" text-anchor="middle">Window 2: 2–7 s</text><g font-size="11" text-anchor="middle"><text x="40" y="181">0</text><text x="140" y="181">2</text><text x="290" y="181">5</text><text x="390" y="181">7</text><text x="540" y="181">10 s</text></g></svg><p class="caption">Illustrative signal and window timing; not recorded prototype data. The paper specifies acceleration plot bounds of −5 to +5 m/s².</p></div></section><section id="workflow"><div class="eyebrow">04 / System flowchart</div><h2>Detection workflow</h2><div class="flow"><div class="node"><b>Sensor acquisition</b><br>MPU6050 + MAX30102</div><div class="arrow">↓</div><div class="node">Time segmentation and signal plots</div><div class="arrow">↓</div><div class="node"><b>2IA layer</b><br>Six independent axis CNN estimators</div><div class="arrow">↓</div><div class="node"><b>DA layer · kNN</b><br>Six-feature vector · k = 7 · Euclidean distance</div><div class="arrow">↓</div><div class="node">Suspected fall?</div><div class="branch"><div><div class="arrow">↙</div><div class="node">No · Non-fall / ADL<br><span class="small">Continue monitoring</span></div></div><div><div class="arrow">↘</div><div class="node">Yes · HRV classifier<br><span class="small">Analyze PPG from the same time window</span></div><div class="arrow">↓</div><div class="node">Physiological verification</div><div class="arrow">↓</div><div class="node"><b>Fall detected if confirmed</b><br><span class="small">Otherwise reject suspected event and continue monitoring</span></div></div></div></div></section><section id="model"><div class="eyebrow">05 / Classification</div><h2>Hybrid CNN–kNN model</h2><div class="grid three"><article class="card"><h3>2IA · Independent analysis</h3><p>Seven-layer accelerometer CNNs and nine-layer gyroscope CNNs independently analyze each axis. Final dense-layer pre-activation values form six representative features.</p></article><article class="card"><h3>DA · Dependent analysis</h3><p>A six-feature kNN classifier compares the input vector with locally stored labelled training examples using Euclidean distance and seven nearest neighbours.</p></article><article class="card"><h3>HRV · Verification</h3><p>Activated only for suspected falls, a CNN examines the corresponding PPG segment to help reject motion-related false positives.</p></article></div><p style="margin-top:16px">The reference design uses threaded, pipelined CNN operations to reduce execution time and targets computation at the edge.</p></section><section id="results"><div class="eyebrow">06 / Reference evaluation</div><h2>Published model performance</h2><div class="grid three"><div class="card"><div class="num">99.51%</div>Accuracy</div><div class="card"><div class="num">100%</div>Sensitivity</div><div class="card"><div class="num">99.09%</div>Specificity</div></div><p style="margin-top:16px">Values are from Table II of the reference paper, not independently measured prototype results. Real-world deployment validation is not established by these figures.</p></section><footer><strong>Technical reference</strong><p> T. Bhattacharyya and P. Ghosal, “A Fall Detection System using Hybrid Inertial and Physiological Signal Classifiers for Dynamic Environments,” IEEE iSES, 2023. <a href="https://doi.org/10.1109/iSES58672.2023.00022">DOI: 10.1109/iSES58672.2023.00022</a></p><p>Project scope: reference architecture. Final implemented hardware, software and measured results have not yet been confirmed.</p></footer></main></body></html>

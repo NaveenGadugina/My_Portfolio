@@ -1,0 +1,122 @@
+<!doctype html>
+<html class="portfolio" lang=en>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width, initial-scale=1">
+    <title>Gadugina Naveen | Software Development & AI</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;color:#101c37;font:17px/1.65 Arial,sans-serif}a{color:inherit;text-decoration:none}header{position:sticky;top:0;background:white;border-bottom:1px solid #e6ebf5;z-index:4}.wrap{width:min(86%,1220px);margin:auto}header .wrap,footer .wrap,nav,.actions,.social,.btn,.logo{display:flex;align-items:center}header .wrap,footer .wrap{justify-content:space-between;height:82px}.logo{font-size:30px;font-weight:900;letter-spacing:-2.5px}.logo span{color:#315af5}nav{gap:clamp(16px,1.8vw,32px);font-size:15px;font-weight:600}nav a{position:relative;padding:9px 0}nav a:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:#315af5;transform:scaleX(0);transition:.25s}nav a.active:after,nav a:hover:after{transform:scaleX(1)}nav a.active,a:hover{color:#2452e9}.btn{font-size:15px;font-weight:bold;justify-content:center;gap:9px;min-height:50px;padding:0 20px;border-radius:10px;border:1px solid #cbd6e9;background:white;transition:.25s}.btn:hover,article:hover{transform:translateY(-4px);box-shadow:0 12px 30px #2c49a818}.primary{background:#2955ee;color:white;border-color:transparent;box-shadow:0 7px 18px #315af526}.primary:hover{background:#193fca;color:white}header .btn{min-height:44px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#home{overflow:hidden;background:radial-gradient(ellipse at 80% 36%,#e6f6ff,transparent 44%),radial-gradient(ellipse at 75% 78%,#eeeaff,transparent 42%),linear-gradient(115deg,#fff,#f4f8ff);border-bottom:1px solid #e2eafa}.hero{position:relative;display:flex;align-items:center;min-height:clamp(640px,78vh,820px);padding:68px 0}.intro{position:relative;z-index:1;width:56%}
+.art{
+  position:absolute;right:0;width:min(43%,510px);aspect-ratio:1;
+  display:grid;place-items:center;isolation:isolate;
+}
+.art::before,.art::after,.orbit{
+  content:"";position:absolute;pointer-events:none;border-radius:50%;
+}
+.art::before{
+  inset:-14%;z-index:-1;
+  background:radial-gradient(#627ec33d 1px,transparent 1.2px) center/18px 18px;
+  mask-image:radial-gradient(black 44%,transparent 71%);
+}
+.art::after{
+  inset:15% -2%;border:1px solid #7759eb55;
+  transform:rotate(-32deg);z-index:-1;
+}
+.portrait{
+  display:block;width:69%;max-width:324px;height:auto;aspect-ratio:1;
+  object-fit:cover;object-position:50% 0;border:7px solid white;border-radius:50%;
+  box-shadow:0 18px 45px #304aaf29,0 0 0 1px #3458eb24;
+}
+.orbit{inset:8%;border:1px solid #315af54d;animation:spin 32s linear infinite}
+.orbit::before,.orbit::after{
+  content:"";position:absolute;top:50%;width:3%;aspect-ratio:1;
+  border-radius:50%;background:#315af5;box-shadow:0 0 0 5px #315af51a;
+}
+.orbit::before{left:0;transform:translate(-50%,-50%)}
+.orbit::after{right:0;transform:translate(50%,-50%);background:#8055ee}
+@keyframes spin{to{transform:rotate(1turn)}}
+.eyebrow{display:flex;align-items:center;gap:13px;color:#2955df;font-size:14px;text-transform:uppercase;letter-spacing:2px;font-weight:700}.eyebrow:before{content:'';width:35px;height:2px;background:currentColor}h1,h2,h3,p{margin:0}h1{font-size:clamp(76px,7.6vw,112px);letter-spacing:-.075em;line-height:.98;margin:24px 0}h1 span{background:linear-gradient(105deg,#1958ef,#7243ee);color:transparent;background-clip:text}p{color:#506079}.intro p{font-size:clamp(18px,1.45vw,21px);max-width:530px;line-height:1.6}.intro b{color:#263659}.actions{gap:12px;margin:32px 0;flex-wrap:wrap}.social{gap:21px;color:#42506c}.social a{display:flex}.social svg{width:23px;height:23px}.social small{border-left:1px solid #bdc9df;padding-left:18px;display:flex;align-items:center;gap:6px}.social small svg{width:16px}
+section:not(#home){padding:90px 0}h2{font-size:clamp(38px,4vw,58px);letter-spacing:-.055em;line-height:1.15;margin:14px 0 36px}.grid,.skills{display:grid;grid-template-columns:1fr 1fr;gap:30px}.about{grid-template-columns:1.35fr 1fr;gap:8%}p+p{margin-top:16px}dl{margin:0}dt{font-weight:bold;color:#3754c7;font-size:14px}dd{margin:0 0 12px;border-bottom:1px solid #dce3ef;padding-bottom:10px}#skills,#contact{background:#f5f8ff}.skills{grid-template-columns:repeat(3,1fr)}.skills div{border-left:3px solid #345df7;padding-left:20px}.skills div:nth-child(3n+2){border-color:#099e99}.skills div:nth-child(3n){border-color:#9063ee}h3{font-size:23px;letter-spacing:-.04em}article{border:1px solid #dbe3f1;border-radius:20px;overflow:hidden;transition:.3s}article img{width:100%;height:290px;display:block;object-fit:cover;object-position:50% 44%;background:#13284a}article+article img{object-fit:contain;padding:12px}article div{padding:28px}article p{margin:10px 0 20px}article div a,#contact a{color:#264ecc;font-weight:bold;font-size:16px}article div a+a{margin-left:24px}article a:hover,#contact a:hover{text-decoration:underline}#contact a{display:block;width:fit-content;margin:6px 0;overflow-wrap:anywhere}footer{font-size:14px}.menu{display:none}button{background:none;border:0;color:inherit}
+@media(max-width:1120px){.wrap{width:91%}.btn{padding:0 13px;font-size:14px}.actions{gap:8px}nav{gap:22px}}
+@media(max-width:1060px){.menu{display:block;margin-left:10px;padding:8px}header .btn{margin-left:auto}nav{display:none;position:absolute;inset:69px 0 auto;background:white;padding:20px;box-shadow:0 12px 16px #17255412}nav.open{display:flex;flex-direction:column;gap:10px}header .wrap{height:70px}}
+@media(max-width:900px){.hero{flex-direction:column;padding:20px 0 42px;min-height:0}.intro{width:100%}.art{position:relative;width:min(64vw,280px);order:-1;margin-bottom:12px}.skills{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr;gap:32px}section:not(#home){padding:60px 0}}
+@media(max-width:570px){.wrap{width:89%}h1{font-size:18vw}.skills{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:auto auto}.actions .btn{padding:0 7px;gap:5px}.actions .btn:last-child{grid-column:span 2}.social{gap:16px}.eyebrow{font-size:12px}footer .wrap{height:120px;flex-wrap:wrap}article div{padding:19px}.intro p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script src="theme.js"></script>
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="theme.css">
+
+<svg style="position:absolute;width:0;height:0"><defs><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol></defs></svg>
+<header><div class=wrap><a class=logo href="#home" aria-label="Gadugina Naveen home">GN<span>.</span></a><nav><a href="#home" class=active>Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav><a class="btn" href="Gadugina_Naveen_2026.pdf" download><svg><use href="#download"/></svg>Download Resume</a><button class="theme-toggle" type="button" aria-label="Toggle theme"></button><button class=menu aria-label="Toggle menu" aria-expanded=false><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></header>
+<main><section id=home><div class="wrap hero"><div class=intro><div class=eyebrow>Hello, I’m</div><h1>Gadugina<br><span>Naveen.</span></h1>
+<p>I’m a Computer Science student at Amity University Bengaluru. I build <b>full-stack applications</b> and explore <b>AI, machine learning and robotics.</b></p>
+<div class=actions><a class="btn primary" href="#projects"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>View Projects</a><a class="btn" href="Gadugina_Naveen_2026.pdf" download><svg><use href="#download"/></svg>Download Resume</a><a class=btn href="#contact"><svg><use href="#mail"/></svg>Contact Me</a></div>
+<div class=social><a href="https://github.com/NaveenGadugina" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 22v-4c-5 2-5-3-7-3m13 7v-4c0-1-.2-1.7-1-2.2 5-.6 7-3 7-7 0-1.6-.6-3-1.7-4.1.3-1 .3-2-.2-3.2-2 0-3.6 1-4.3 1.5a14 14 0 0 0-6 0C7 2 6 1.5 4.6 1.5c-.6 1-.6 2.2-.2 3.4C1 8 2 15 10 15.8c-.7.7-1 1.3-1 2.2"/></svg></a><a href="https://www.linkedin.com/in/gadugina-naveen-71b1b2382/" aria-label=LinkedIn><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7h.1M11 17v-7m0 3c0-4 6-5 6 0v4"/></svg></a><a href="mailto:gadugina.naveen@gmail.com" aria-label=Email><svg><use href="#mail"/></svg></a><small><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Bengaluru, India</small></div></div><div class=art><img class="portrait" src="naveen.jpg" alt="Gadugina Naveen" width="197" height="276" fetchpriority="high"><span class="orbit" aria-hidden="true"></span></div></div></section>
+<section id=about class=wrap><div class=eyebrow>About me</div><h2>Software, AI and hands-on learning</h2><div class="grid about"><div><p>I study Computer Science at Amity University Bengaluru. I enjoy taking a practical problem and working out how software can help, from making business data easier to understand to controlling a robotic arm.</p><p>I’ve built applications with Python, JavaScript, React, Node.js, Express.js, FastAPI and SQL. My work in business intelligence, machine learning and robotics has taught me to look beyond the code and consider how a system works in practice.</p><p>I’m especially interested in generative AI, intelligent automation and data-driven applications. I like learning new tools with teammates and adapting when an approach needs to change.</p><p>I’m looking for my first software development role where I can contribute to useful products, learn from experienced engineers and grow my technical skills.</p></div><dl><dt>Education</dt><dd>Computer Science · Amity University Bengaluru</dd><dt>Focus</dt><dd>Software Development & AI</dd><dt>Interests</dt><dd>Generative AI, ML & Automation</dd><dt>Strengths</dt><dd>Problem-solving, adaptability & teamwork</dd><dt>Goal</dt><dd>Build practical technology that helps people.</dd></dl></div></section>
+<section id=skills><div class=wrap><div class=eyebrow>Skills</div><h2>Technologies I use</h2><div class=skills><div><h3>Programming</h3><p>Python, Java, JavaScript</p></div><div><h3>Frontend</h3><p>React, HTML, CSS</p></div><div><h3>Backend</h3><p>Node.js, Express.js, FastAPI</p></div><div><h3>Database</h3><p>SQLite, SQL</p></div><div><h3>AI / ML</h3><p>Generative AI, LLM APIs, NLP</p></div><div><h3>Tools</h3><p>Git, GitHub, VS Code, Postman</p></div></div></div></section>
+<section id=projects class=wrap><div class=eyebrow>Projects</div><h2>Selected work</h2><div class=grid>
+<article><a href="robotic_arm_portfolio_bright.html"><img src="arm.webp" alt="Blue and yellow robotic arm prototype"></a><div><h3>5-DOF Robotic Arm</h3><p>From CAD to a working prototype, I explored 3D printing, servo control and software for a five-axis robotic arm.</p><a href="robotic_arm_portfolio_bright.html">View project</a><a href="https://github.com/NaveenGadugina/Robo_ARM_Control">GitHub</a></div></article>
+<article><a href="fall-detection.html"><img src="sensor.svg" alt="Illustration of a wrist sensor"></a><div><h3>Fall Detection System</h3><p>This wearable design combines motion and pulse signals to distinguish a fall from everyday movements like sitting down quickly.</p><a href="fall-detection.html">View project</a><a href="https://github.com/NaveenGadugina/fall-detection-system">GitHub</a></div></article>
+<article><a href="campusforge.html"><img src="campusforge.svg" alt="CampusForge AI and its six core modules"></a><div><h3>CampusForge AI</h3><p>Our team built a workspace for engineering students to research topics, plan assignments and coordinate group projects with AI.</p><a href="campusforge.html">View project</a><a href="https://github.com/NaveenGadugina/EliteBrains-CampusForgeAI">GitHub</a></div></article></div></section>
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow">Certifications</div>
+    <h2>Course certificates</h2>
+    <div class="grid credentials">
+    <a class="credential" href="certificates/ethical-hacking.pdf" target="_blank" rel="noopener">
+      <img src="certificates/ethical-hacking.jpg" loading="lazy" width="800" height="570" alt="">
+      <small>NPTEL &middot; IIT Kharagpur &middot; Jul &ndash; Oct 2025</small>
+      <h3>Ethical Hacking</h3>
+      <p>I studied how to identify security weaknesses in computer systems and networks. I earned an Elite + Silver certificate with a score of 80% over 12 weeks.</p>
+      <span>View certificate (PDF) &#8599;</span>
+    </a>
+    <a class="credential" href="certificates/competitive-programming.pdf" target="_blank" rel="noopener">
+      <img src="certificates/competitive-programming.jpg" loading="lazy" width="800" height="570" alt="">
+      <small>NPTEL &middot; IIT Gandhinagar &middot; Jul &ndash; Oct 2025</small>
+      <h3>Getting Started with Competitive Programming</h3>
+      <p>I practiced solving programming problems under time and memory constraints. I earned an Elite certificate with a score of 70% over 12 weeks.</p>
+      <span>View certificate (PDF) &#8599;</span>
+    </a>
+    <a class="credential" href="certificates/python.pdf" target="_blank" rel="noopener">
+      <img src="certificates/python.jpg" loading="lazy" width="800" height="570" alt="">
+      <small>NPTEL &middot; IIT Madras &middot; Jan &ndash; Mar 2025</small>
+      <h3>Programming, Data Structures and Algorithms Using Python</h3>
+      <p>I used Python to organize data and implement algorithms. I earned an Elite certificate with a score of 66% over eight weeks.</p>
+      <span>View certificate (PDF) &#8599;</span>
+    </a>
+    <a class="credential" href="certificates/cloud-computing.pdf" target="_blank" rel="noopener">
+      <img src="certificates/cloud-computing.jpg" loading="lazy" width="800" height="566" alt="">
+      <small>Teachnook &middot; Jul &ndash; Aug 2024</small>
+      <h3>Cloud Computing</h3>
+      <p>I completed a two-month course in cloud computing with Teachnook. The course was offered in collaboration with Cognizance &rsquo;24 at IIT Roorkee.</p>
+      <span>View certificate (PDF) &#8599;</span>
+    </a>
+    </div>
+  </div>
+</section>
+<section id="achievements" class="wrap">
+  <div class="eyebrow">Achievements</div>
+  <h2>Research publication</h2>
+  <div class="publication-layout">
+  <div class="publication">
+    <small>Book chapter &middot; 2025</small>
+    <p>Published research as a contributing author in the book chapter &ldquo;Application of AI in the Teaching and Learning of English as a Foreign Language (EFL)&rdquo;. The chapter was released in 2025 by Premier Research Source, IGI Global Scientific Publishing.</p>
+  </div>
+  <a class="credential" href="certificates/publication.pdf" target="_blank" rel="noopener">
+    <img src="certificates/publication.jpg" width="960" height="742" loading="lazy" alt="IGI Global Certificate of Publication awarded to Gadugina Naveen">
+    <span>View publication certificate (PDF) &#8599;</span>
+  </a>
+  </div>
+</section>
+<section id=contact><div class=wrap><div class=eyebrow>Contact</div><h2>Let’s connect</h2><div class=grid><div><h3>Gadugina Naveen</h3><p>Amity University Bengaluru</p><a href="tel:+919980772482">+91 9980772482</a><a href="https://github.com/NaveenGadugina">GitHub</a><a href="https://www.linkedin.com/in/gadugina-naveen-71b1b2382/">LinkedIn</a></div><div>Personal email<a href="mailto:gadugina.naveen@gmail.com">gadugina.naveen@gmail.com</a>College email<a href="mailto:gadugina.naveen@s.amity.edu">gadugina.naveen@s.amity.edu</a></div></div></div></section></main>
+<footer><div class=wrap>© 2026 Gadugina Naveen <a class="btn" href="Gadugina_Naveen_2026.pdf" download><svg><use href="#download"/></svg>Download Resume</a></div></footer>
+<script>
+const nav=document.querySelector('nav'),menu=document.querySelector('.menu');
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+function mark(){let i=0;document.querySelectorAll('section').forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.35)i=j});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=nav.children.length-1;[...nav.children].forEach((a,j)=>a.classList.toggle('active',i===j))}
+onscroll=mark;mark();
+</script></html>
